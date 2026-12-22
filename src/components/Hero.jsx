@@ -24,13 +24,11 @@ export function Hero() {
       <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
         <div className="lg:col-span-6 flex flex-col items-start gap-6">
           <h1 className="font-headline font-bold text-display-lg-mobile md:text-display-lg text-deep-chocolate-brown text-balance">
-            Cakes That Steal The Show
+            Freshly Baked. Beautifully Made.
           </h1>
 
           <p className="font-body text-body-lg text-warm-muted max-w-prose text-pretty">
-            Handcrafted daily with real cultured butter, Belgian chocolate, and Madagascar vanilla.
-            From intimate birthdays to grand tiered weddings, every slice is baked to be
-            remembered.
+            Cakes &amp; Breads baked fresh daily in Karu
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">

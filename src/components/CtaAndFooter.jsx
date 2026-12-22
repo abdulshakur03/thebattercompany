@@ -1,9 +1,16 @@
-import { BRAND_LOGO_URL } from '../data/catalog';
+import {
+  BRAND_LOGO_URL,
+  BUSINESS_ADDRESS,
+  BUSINESS_HOURS,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_URL,
+  PHONE_DISPLAY,
+  WHATSAPP_ORDER_URL,
+} from '../data/catalog';
 import { InstagramIcon, TikTokIcon, WhatsAppIcon } from './BrandIcons';
-import { ResilientImage } from './ResilientImage';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
-export function CtaAndFooter({ whatsappUrl, onWhatsAppCheckout }) {
+export function CtaAndFooter({ onWhatsAppCheckout }) {
   const { ref, isVisible } = useRevealOnScroll();
 
   return (
@@ -27,7 +34,7 @@ export function CtaAndFooter({ whatsappUrl, onWhatsAppCheckout }) {
             celebrating.
           </p>
           <a
-            href={whatsappUrl}
+            href={WHATSAPP_ORDER_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onWhatsAppCheckout}
@@ -43,35 +50,55 @@ export function CtaAndFooter({ whatsappUrl, onWhatsAppCheckout }) {
         <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-chocolate-hover">
           <div className="flex flex-col gap-4">
             <a href="#home" className="inline-block w-fit bg-warm-cream px-3.5 py-2 rounded-sm">
-              <ResilientImage
+              <img
                 src={BRAND_LOGO_URL}
                 alt="theBatter logo"
-                fallbackVariant="logo"
+                referrerPolicy="no-referrer"
                 className="h-9 w-auto object-contain"
               />
             </a>
             <p className="font-body text-body-sm text-soft-beige max-w-xs">
-              Artisanal celebration cakes, wedding tiers, and gourmet cupcakes baked fresh every
-              morning in Ilorin.
+              Cakes &amp; Breads baked fresh daily in Karu.
             </p>
           </div>
 
           <div className="flex flex-col gap-3">
             <h3 className="font-body font-semibold text-title-md text-pure-white">Quick Links</h3>
             <nav className="flex flex-col gap-2" aria-label="Footer links">
-              <a href="#home" className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">
+              <a
+                href="#home"
+                className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors"
+              >
                 Home
               </a>
-              <a href="#cakes" className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">
+              <a
+                href="#cakes"
+                className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors"
+              >
                 Cakes
               </a>
-              <a href="#why-us" className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">
+              <a
+                href="#breads"
+                className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors"
+              >
+                Breads
+              </a>
+              <a
+                href="#why-us"
+                className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors"
+              >
                 Why Us
               </a>
-              <a href="#gallery" className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">
+              <a
+                href="#gallery"
+                className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors"
+              >
                 Gallery
               </a>
-              <a href="#reviews" className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">
+              <a
+                href="#reviews"
+                className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors"
+              >
                 Reviews
               </a>
             </nav>
@@ -81,13 +108,18 @@ export function CtaAndFooter({ whatsappUrl, onWhatsAppCheckout }) {
             <h3 className="font-body font-semibold text-title-md text-pure-white">
               Visit &amp; Hours
             </h3>
-            <p className="font-body text-body-sm text-soft-beige">
-              2 Agbonda Street, Irewolede Housing Estate, Ilorin, Kwara State
-            </p>
-            <p className="font-body text-body-sm text-soft-beige">
-              Mon – Sat: 8:00 AM – 7:00 PM
-              <br />
-              Sun: 12:00 PM – 5:00 PM
+            <p className="font-body text-body-sm text-soft-beige">{BUSINESS_ADDRESS}</p>
+            <p className="font-body text-body-sm text-soft-beige">{BUSINESS_HOURS}</p>
+            <p className="font-body text-body-sm text-soft-beige tabular-nums">
+              Phone / WhatsApp:{' '}
+              <a
+                href={WHATSAPP_ORDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-pure-white transition-colors"
+              >
+                {PHONE_DISPLAY}
+              </a>
             </p>
           </div>
 
@@ -97,8 +129,10 @@ export function CtaAndFooter({ whatsappUrl, onWhatsAppCheckout }) {
             </h3>
             <div className="flex items-center gap-3">
               <a
-                href="#order-cta"
-                aria-label="Instagram"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram ${INSTAGRAM_HANDLE}`}
                 className="w-10 h-10 rounded-full bg-chocolate-hover text-pure-white hover:bg-burnt-orange transition-colors flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-beige"
               >
                 <InstagramIcon className="w-5 h-5" />
@@ -111,7 +145,7 @@ export function CtaAndFooter({ whatsappUrl, onWhatsAppCheckout }) {
                 <TikTokIcon className="w-5 h-5" />
               </a>
               <a
-                href={whatsappUrl}
+                href={WHATSAPP_ORDER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onWhatsAppCheckout}
@@ -121,6 +155,14 @@ export function CtaAndFooter({ whatsappUrl, onWhatsAppCheckout }) {
                 <WhatsAppIcon className="w-5 h-5" />
               </a>
             </div>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors"
+            >
+              {INSTAGRAM_HANDLE}
+            </a>
           </div>
         </div>
 

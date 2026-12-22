@@ -1,18 +1,25 @@
 import { useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { BRAND_LOGO_URL } from '../data/catalog';
-import { ResilientImage } from './ResilientImage';
 
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
-  { href: '#cakes', label: 'Cakes' },
+  { href: '#cakes', label: 'Cakes', filter: 'all' },
+  { href: '#breads', label: 'Breads', filter: 'all' },
   { href: '#why-us', label: 'Why Us' },
   { href: '#gallery', label: 'Gallery' },
   { href: '#reviews', label: 'Reviews' },
 ];
 
-export function Navbar({ orderCount, onOpenCart }) {
+export function Navbar({ orderCount, onOpenCart, onResetFilterForAnchor }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleLinkClick = (link) => {
+    if (link.filter && onResetFilterForAnchor) {
+      onResetFilterForAnchor(link.filter);
+    }
+    setMobileMenuOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-warm-cream border-b border-warm-border">
@@ -22,19 +29,20 @@ export function Navbar({ orderCount, onOpenCart }) {
           className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange rounded-sm"
           aria-label="theBatter Home"
         >
-          <ResilientImage
+          <img
             src={BRAND_LOGO_URL}
             alt="theBatter logo"
-            fallbackVariant="logo"
+            referrerPolicy="no-referrer"
             className="h-10 md:h-11 w-auto object-contain"
           />
         </a>
 
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary navigation">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8" aria-label="Primary navigation">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
+              onClick={() => handleLinkClick(link)}
               className="font-body text-label-lg font-semibold text-deep-chocolate-brown hover:text-terracotta-dark transition-colors duration-state-change whitespace-nowrap shrink-0"
             >
               {link.label}
@@ -89,7 +97,7 @@ export function Navbar({ orderCount, onOpenCart }) {
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => handleLinkClick(link)}
                 className="font-body text-title-md font-semibold text-deep-chocolate-brown hover:text-terracotta-dark py-1"
               >
                 {link.label}

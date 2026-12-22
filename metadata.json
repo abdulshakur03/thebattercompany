@@ -1,6 +1,6 @@
 {
   "name": "theBatter — Cakes That Steal The Show",
-  "description": "Artisanal celebration cakes, tiered wedding centerpieces, and gourmet cupcakes baked fresh daily in Ilorin with real cultured butter, Belgian chocolate, and Madagascar vanilla.",
+  "description": "Cakes & Breads baked fresh daily in Karu. Artisanal celebration cakes, tiered wedding centerpieces, cupcakes, and freshly baked loaves by theBatter.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

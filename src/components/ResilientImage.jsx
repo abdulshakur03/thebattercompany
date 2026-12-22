@@ -11,14 +11,6 @@ export function ResilientImage({
   const [failed, setFailed] = useState(false);
 
   if (failed) {
-    if (fallbackVariant === 'logo') {
-      return (
-        <span className="font-headline text-2xl font-bold tracking-tight text-deep-chocolate-brown whitespace-nowrap">
-          theBatter
-        </span>
-      );
-    }
-
     if (fallbackVariant === 'avatar') {
       const initials = (fallbackLabel || alt)
         .split(' ')

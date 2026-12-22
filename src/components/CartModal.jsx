@@ -152,7 +152,7 @@ export function CartModal({
                     type="tel"
                     value={deliveryDetails.phone}
                     onChange={(e) => onUpdateDeliveryDetails({ phone: e.target.value })}
-                    placeholder="e.g. 0803 123 4567"
+                    placeholder="e.g. 0910 000 4757"
                     className="w-full px-3.5 py-2.5 rounded-sm bg-warm-cream border border-warm-outline font-body text-body-sm text-warm-ink placeholder:text-warm-muted focus:outline-none focus:border-burnt-orange"
                   />
                 </div>
@@ -186,7 +186,7 @@ export function CartModal({
                   type="text"
                   value={deliveryDetails.address}
                   onChange={(e) => onUpdateDeliveryDetails({ address: e.target.value })}
-                  placeholder="e.g. 14 Admiralty Way, Tanke, Ilorin"
+                  placeholder="e.g. Oyibo Crescent, Zamani Estate, Karu"
                   className="w-full px-3.5 py-2.5 rounded-sm bg-warm-cream border border-warm-outline font-body text-body-sm text-warm-ink placeholder:text-warm-muted focus:outline-none focus:border-burnt-orange"
                 />
               </div>

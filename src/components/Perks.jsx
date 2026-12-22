@@ -17,7 +17,7 @@ const PERKS = [
   {
     title: 'Fast Delivery',
     description:
-      'Chilled, careful doorstep delivery across Ilorin so your cake arrives picture-perfect and right on time.',
+      'Chilled, careful doorstep delivery across Karu so your cakes and breads arrive fresh and right on time.',
     icon: Truck,
   },
   {

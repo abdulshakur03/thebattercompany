@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { buildWhatsAppOrderUrl } from './data/catalog';
+import { WHATSAPP_ORDER_URL, buildWhatsAppOrderUrl } from './data/catalog';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { Perks } from './components/Perks';
@@ -46,6 +46,7 @@ function readInitialDetails() {
 }
 
 export default function App() {
+  const [activeFilter, setActiveFilter] = useState('all');
   const [orderItems, setOrderItems] = useState(readInitialItems);
   const [deliveryDetails, setDeliveryDetails] = useState(readInitialDetails);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -93,7 +94,7 @@ export default function App() {
     [orderItems]
   );
 
-  const whatsappUrl = useMemo(
+  const cartWhatsappUrl = useMemo(
     () => buildWhatsAppOrderUrl(orderItems, deliveryDetails),
     [orderItems, deliveryDetails]
   );
@@ -151,25 +152,32 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col pb-24 md:pb-0">
-      <Navbar orderCount={orderCount} onOpenCart={() => setIsCartOpen(true)} />
+      <Navbar
+        orderCount={orderCount}
+        onOpenCart={() => setIsCartOpen(true)}
+        onResetFilterForAnchor={(filter) => setActiveFilter(filter)}
+      />
 
       <main className="flex-1">
         <Hero />
         <Perks />
-        <CakeMenu orderItems={orderItems} onAddToOrder={handleAddToOrder} />
+        <CakeMenu
+          activeFilter={activeFilter}
+          onFilterChange={setActiveFilter}
+          orderItems={orderItems}
+          onAddToOrder={handleAddToOrder}
+        />
         <Gallery onSelectImage={setLightboxIndex} />
         <HowItWorks />
         <Testimonials />
-        <CtaAndFooter
-          whatsappUrl={whatsappUrl}
-          onWhatsAppCheckout={handleWhatsAppCheckout}
-        />
+        <CtaAndFooter onWhatsAppCheckout={handleWhatsAppCheckout} />
       </main>
 
       {/* Sticky mobile bottom order bar */}
       <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-pure-white border-t border-warm-border px-page-margin py-3 flex items-center justify-between gap-3 shadow-lg">
         <a
           href="#cakes"
+          onClick={() => setActiveFilter('all')}
           className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors"
         >
           <span className="font-body text-label-lg font-semibold">Order Now</span>
@@ -178,10 +186,9 @@ export default function App() {
 
       {/* Floating WhatsApp action button */}
       <a
-        href={whatsappUrl}
+        href={WHATSAPP_ORDER_URL}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={handleWhatsAppCheckout}
         aria-label="Chat with theBatter on WhatsApp"
         className="fixed bottom-20 md:bottom-6 right-5 z-40 w-14 h-14 rounded-full bg-burnt-orange text-pure-white hover:bg-deep-chocolate-brown shadow-xl flex items-center justify-center transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2"
       >
@@ -198,7 +205,7 @@ export default function App() {
         isOpen={isCartOpen}
         items={orderItems}
         deliveryDetails={deliveryDetails}
-        whatsappUrl={whatsappUrl}
+        whatsappUrl={cartWhatsappUrl}
         onClose={() => setIsCartOpen(false)}
         onUpdateQty={handleUpdateQty}
         onUpdateInscription={handleUpdateInscription}
