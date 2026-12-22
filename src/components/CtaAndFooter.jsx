@@ -19,34 +19,27 @@ export function CtaAndFooter({ onWhatsAppCheckout }) {
       <section
         id="order-cta"
         ref={ctaRef}
-        className={`bg-deep-chocolate-brown text-pure-white py-section-sm md:py-section-lg xl:py-0 xl:grid xl:grid-cols-2 xl:items-stretch xl:min-h-[540px] ${
+        className={`bg-deep-chocolate-brown text-pure-white py-section-sm md:py-section-lg xl:py-[80px] ${
           ctaVisible ? 'is-visible' : ''
         }`}
       >
-        <div className="max-w-4xl mx-auto px-page-margin md:px-gutter-xl text-center flex flex-col items-center gap-4 xl:max-w-none xl:w-full xl:mx-0 xl:justify-center xl:items-start xl:text-left xl:py-[100px] xl:px-16 2xl:px-24 min-[1920px]:px-32">
+        <div className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl mx-auto px-page-margin md:px-gutter-xl xl:px-[48px] xl:py-[48px] 2xl:px-[56px] 2xl:py-[56px] text-center flex flex-col items-center gap-4 xl:gap-5">
           <span className="aos-heading font-body text-label-md font-semibold text-soft-beige uppercase tracking-wider">
             Bespoke &amp; Same-Week Orders
           </span>
           <h2
-            className="aos-heading font-headline font-bold text-display-lg-mobile md:text-headline-lg xl:text-[48px] 2xl:text-[54px] min-[1920px]:text-[56px] xl:leading-[1.12] text-pure-white text-balance"
+            className="aos-heading font-headline font-bold text-display-lg-mobile md:text-headline-lg xl:text-[44px] 2xl:text-[48px] xl:leading-[1.15] text-pure-white text-balance"
             style={{ '--aos-delay': '80ms' }}
           >
             Ready to taste happiness?
           </h2>
           <p
-            className="aos-heading font-body text-body-lg xl:text-[18px] xl:leading-relaxed text-soft-beige max-w-prose"
+            className="aos-heading font-body text-body-lg xl:text-[18px] xl:leading-[1.7] text-soft-beige max-w-prose"
             style={{ '--aos-delay': '160ms' }}
           >
             Tell us your occasion, flavor, and delivery date—we’ll bake a centerpiece worth
             celebrating.
           </p>
-          <div
-            className="aos-heading hidden xl:flex xl:flex-col xl:gap-1.5 text-soft-beige/95 font-body text-[17px]"
-            style={{ '--aos-delay': '200ms' }}
-          >
-            <p>{BUSINESS_ADDRESS}</p>
-            <p>{BUSINESS_HOURS} · Phone / WhatsApp: {PHONE_DISPLAY}</p>
-          </div>
           <div className="aos-card pt-1" style={{ '--aos-delay': '240ms' }}>
             <a
               href={WHATSAPP_ORDER_URL}
@@ -61,17 +54,6 @@ export function CtaAndFooter({ onWhatsAppCheckout }) {
               </span>
             </a>
           </div>
-        </div>
-
-        {/* Full-height bakery photo column (1280px+ only; zero white gap) */}
-        <div className="hidden xl:block relative w-full h-full min-h-[540px] overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1547414368-ac947d00b91d?auto=format&fit=crop&w=1400&q=85"
-            alt="Freshly baked caramel layer cake from theBatter"
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center"
-          />
         </div>
       </section>
 
