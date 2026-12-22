@@ -103,6 +103,31 @@
   }
 }
 
+/* Large-screen container scaling (1280px+ ONLY; mobile & tablet untouched) */
+@media (min-width: 1280px) {
+  .site-container {
+    max-width: 1280px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .site-container {
+    max-width: 1440px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .site-container {
+    max-width: 1600px;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
 @keyframes heroFloat {
   0%, 100% {
     transform: translateY(0px);

@@ -99,29 +99,33 @@ export function Hero() {
       />
 
       {/* Static foreground content: left-aligned, vertically centred */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-page-margin md:px-20 lg:px-24 pt-24 pb-20 md:py-28">
-        <div className="max-w-2xl flex flex-col items-start gap-6">
-          <h1 className="font-headline font-bold text-4xl sm:text-5xl md:text-display-lg text-warm-cream leading-[1.12] text-balance drop-shadow-sm">
+      <div className="relative z-10 w-full site-container max-w-7xl mx-auto px-page-margin md:px-20 lg:px-24 xl:!px-24 pt-24 pb-20 md:py-28">
+        <div className="max-w-2xl xl:max-w-3xl 2xl:max-w-4xl flex flex-col items-start gap-4 xl:gap-5">
+          <h1 className="font-headline font-bold text-4xl sm:text-5xl md:text-display-lg xl:text-[72px] min-[1920px]:text-[84px] text-warm-cream leading-[1.12] xl:leading-[1.06] text-balance drop-shadow-sm">
             Freshly Baked. Beautifully Made.
           </h1>
 
-          <p className="font-body text-lg sm:text-xl md:text-2xl text-warm-cream/95 max-w-xl text-pretty drop-shadow-sm">
+          <p className="font-body text-lg sm:text-xl md:text-2xl xl:text-[26px] text-warm-cream/95 max-w-xl xl:max-w-2xl text-pretty drop-shadow-sm">
             Cakes &amp; Breads baked fresh daily in Karu
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="#order-cta"
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-cream focus-visible:ring-offset-2 focus-visible:ring-offset-deep-chocolate-brown transition-colors duration-state-change ease-state-change shadow-lg whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[42px] rounded-xl bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-cream focus-visible:ring-offset-2 focus-visible:ring-offset-deep-chocolate-brown transition-colors duration-state-change ease-state-change shadow-md whitespace-nowrap shrink-0"
             >
-              <span className="font-body text-label-lg font-semibold">Order Your Cake</span>
+              <span className="font-body text-[15px] leading-snug font-semibold">
+                Order Your Cake
+              </span>
             </a>
 
             <a
               href="#cakes"
-              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border-2 border-pure-white text-pure-white bg-transparent hover:bg-pure-white hover:text-deep-chocolate-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-cream focus-visible:ring-offset-2 focus-visible:ring-offset-deep-chocolate-brown transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[42px] rounded-xl border-2 border-pure-white text-pure-white bg-transparent hover:bg-pure-white hover:text-deep-chocolate-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-cream focus-visible:ring-offset-2 focus-visible:ring-offset-deep-chocolate-brown transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
             >
-              <span className="font-body text-label-lg font-semibold">View Our Cakes</span>
+              <span className="font-body text-[15px] leading-snug font-semibold">
+                View Our Cakes
+              </span>
             </a>
           </div>
         </div>

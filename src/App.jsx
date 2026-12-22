@@ -174,13 +174,13 @@ export default function App() {
       </main>
 
       {/* Sticky mobile bottom order bar */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-pure-white border-t border-warm-border px-page-margin py-3 flex items-center justify-between gap-3 shadow-lg">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-pure-white border-t border-warm-border px-page-margin py-2.5 flex items-center justify-between gap-3 shadow-lg">
         <a
           href="#cakes"
           onClick={() => setActiveFilter('all')}
-          className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors"
+          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[42px] rounded-xl bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors"
         >
-          <span className="font-body text-label-lg font-semibold">Order Now</span>
+          <span className="font-body text-[14px] leading-snug font-semibold">Order Now</span>
         </a>
       </div>
 

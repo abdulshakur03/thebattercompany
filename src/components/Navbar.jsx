@@ -22,7 +22,7 @@ export function Navbar({ orderCount, onOpenCart, onResetFilterForAnchor }) {
 
   return (
     <header className="sticky top-0 z-40 bg-warm-cream border-b border-warm-border">
-      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl h-20 flex items-center justify-between gap-4">
+      <div className="site-container max-w-7xl mx-auto px-page-margin md:px-gutter-xl h-20 xl:h-[88px] flex items-center justify-between gap-4">
         <a
           href="#home"
           className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange rounded-sm"
@@ -63,9 +63,9 @@ export function Navbar({ orderCount, onOpenCart, onResetFilterForAnchor }) {
 
           <a
             href="#order-cta"
-            className="hidden md:inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm whitespace-nowrap shrink-0"
+            className="hidden md:inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[42px] rounded-xl bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm whitespace-nowrap shrink-0"
           >
-            <span className="font-body text-label-lg font-semibold">Order Now</span>
+            <span className="font-body text-[14px] leading-snug font-semibold">Order Now</span>
           </a>
 
           <button
@@ -104,9 +104,9 @@ export function Navbar({ orderCount, onOpenCart, onResetFilterForAnchor }) {
             <a
               href="#order-cta"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change mt-2"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[42px] rounded-xl bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change mt-1"
             >
-              <span className="font-body text-label-lg font-semibold">Order Now</span>
+              <span className="font-body text-[14px] leading-snug font-semibold">Order Now</span>
             </a>
           </nav>
         </div>

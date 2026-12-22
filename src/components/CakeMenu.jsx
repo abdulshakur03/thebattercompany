@@ -19,8 +19,8 @@ export function CakeMenu({ activeFilter, onFilterChange, orderItems, onAddToOrde
   const showBreads = activeFilter === 'all' || activeFilter === 'breads';
 
   return (
-    <div className="bg-warm-cream py-section-sm md:py-section-lg">
-      <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-16">
+    <div className="bg-warm-cream py-section-sm md:py-section-lg xl:py-[100px]">
+      <div className="site-container max-w-7xl mx-auto px-page-margin md:px-gutter-xl flex flex-col gap-16 xl:gap-20">
         {/* Menu Filter Header */}
         <div
           ref={headerRef}
@@ -28,11 +28,11 @@ export function CakeMenu({ activeFilter, onFilterChange, orderItems, onAddToOrde
             headerVisible ? 'is-visible' : ''
           }`}
         >
-          <div className="aos-heading max-w-xl flex flex-col gap-3">
+          <div className="aos-heading max-w-xl xl:max-w-3xl flex flex-col gap-3">
             <span className="font-body text-label-md font-semibold text-terracotta-dark uppercase tracking-wider">
               Signature Menu
             </span>
-            <h2 className="font-headline font-bold text-headline-lg-mobile md:text-headline-lg text-deep-chocolate-brown text-balance">
+            <h2 className="font-headline font-bold text-headline-lg-mobile md:text-headline-lg xl:text-[48px] 2xl:text-[54px] min-[1920px]:text-[56px] xl:leading-[1.12] text-deep-chocolate-brown text-balance">
               {activeFilter === 'breads'
                 ? 'Our Breads'
                 : activeFilter === 'cakes'
@@ -56,13 +56,15 @@ export function CakeMenu({ activeFilter, onFilterChange, orderItems, onAddToOrde
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => onFilterChange(tab.id)}
-                  className={`px-5 py-2.5 rounded-full transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange whitespace-nowrap shrink-0 ${
+                  className={`px-4 py-2 min-h-[42px] rounded-xl transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange whitespace-nowrap shrink-0 ${
                     isSelected
                       ? 'bg-deep-chocolate-brown text-pure-white'
                       : 'bg-soft-beige text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white'
                   }`}
                 >
-                  <span className="font-body text-label-lg font-semibold">{tab.label}</span>
+                  <span className="font-body text-[14px] leading-snug font-semibold">
+                    {tab.label}
+                  </span>
                 </button>
               );
             })}
@@ -78,16 +80,16 @@ export function CakeMenu({ activeFilter, onFilterChange, orderItems, onAddToOrde
           >
             {activeFilter === 'all' && (
               <div className="aos-heading flex flex-col gap-2">
-                <h3 className="font-headline font-bold text-headline-md text-deep-chocolate-brown">
+                <h3 className="font-headline font-bold text-headline-md xl:text-[34px] text-deep-chocolate-brown">
                   Our Best-Selling Cakes
                 </h3>
-                <p className="font-body text-body-md text-warm-muted">
+                <p className="font-body text-body-md xl:text-[17px] 2xl:text-[18px] text-warm-muted">
                   Handcrafted celebration cakes, tiered wedding centerpieces, and gourmet cupcakes.
                 </p>
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7 xl:gap-6 2xl:gap-7 items-stretch">
               {CAKES.map((cake, index) => {
                 const inCart = orderItems.some((item) => item.name === cake.name);
                 return (
@@ -96,26 +98,26 @@ export function CakeMenu({ activeFilter, onFilterChange, orderItems, onAddToOrde
                     className="aos-card h-full"
                     style={{ '--aos-delay': `${120 + index * 100}ms` }}
                   >
-                    <article className="h-full bg-pure-white rounded-lg p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-state-change ease-state-change flex flex-col justify-between gap-4 border border-warm-border">
+                    <article className="h-full bg-pure-white rounded-lg p-5 xl:p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-state-change ease-state-change flex flex-col justify-between gap-3 xl:gap-3.5 border border-warm-border">
                       <div className="flex flex-col gap-4">
                         <div className="rounded-md overflow-hidden bg-soft-beige">
                           <ResilientImage
                             src={cake.image}
                             alt={cake.alt}
                             fallbackLabel={cake.name}
-                            className="w-full h-56 object-cover"
+                            className="w-full h-56 xl:h-[240px] 2xl:h-[260px] min-[1920px]:h-[280px] object-cover"
                           />
                         </div>
-                        <header className="flex flex-col gap-1">
+                        <header className="flex flex-col gap-1.5">
                           <div className="flex items-baseline justify-between gap-2">
-                            <h3 className="font-headline font-semibold text-headline-sm text-deep-chocolate-brown">
+                            <h3 className="font-headline font-semibold text-headline-sm xl:text-[21px] text-deep-chocolate-brown">
                               {cake.name}
                             </h3>
                             <p className="font-body font-semibold text-title-lg text-terracotta-dark tabular-nums shrink-0">
                               {formatNaira(cake.price)}
                             </p>
                           </div>
-                          <p className="font-body text-body-sm text-warm-muted">
+                          <p className="font-body text-body-sm xl:text-[15px] xl:leading-relaxed text-warm-muted">
                             {cake.description}
                           </p>
                         </header>
@@ -125,7 +127,7 @@ export function CakeMenu({ activeFilter, onFilterChange, orderItems, onAddToOrde
                         <button
                           type="button"
                           onClick={() => onAddToOrder(cake)}
-                          className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-pure-white transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2 whitespace-nowrap ${
+                          className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[42px] rounded-xl text-pure-white transition-colors duration-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2 whitespace-nowrap ${
                             inCart
                               ? 'bg-burnt-orange hover:bg-terracotta-dark'
                               : 'bg-deep-chocolate-brown hover:bg-burnt-orange'
@@ -136,7 +138,7 @@ export function CakeMenu({ activeFilter, onFilterChange, orderItems, onAddToOrde
                           ) : (
                             <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
                           )}
-                          <span className="font-body text-label-lg font-semibold">
+                          <span className="font-body text-[14px] leading-snug font-semibold">
                             {inCart ? 'Added to Order' : 'Add to Order'}
                           </span>
                         </button>
@@ -157,41 +159,41 @@ export function CakeMenu({ activeFilter, onFilterChange, orderItems, onAddToOrde
             className={`scroll-mt-24 flex flex-col gap-8 ${breadsVisible ? 'is-visible' : ''}`}
           >
             <div className="aos-heading flex flex-col gap-2">
-              <h3 className="font-headline font-bold text-headline-md text-deep-chocolate-brown">
+              <h3 className="font-headline font-bold text-headline-md xl:text-[34px] text-deep-chocolate-brown">
                 Our Breads
               </h3>
-              <p className="font-body text-body-md text-warm-muted">
+              <p className="font-body text-body-md xl:text-[17px] 2xl:text-[18px] text-warm-muted">
                 Soft, warm loaves baked fresh every morning in Karu—ready for your table.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7 xl:gap-6 2xl:gap-7 items-stretch">
               {BREADS.map((bread, index) => (
                 <div
                   key={bread.id}
                   className="aos-card h-full"
                   style={{ '--aos-delay': `${120 + index * 100}ms` }}
                 >
-                  <article className="h-full bg-pure-white rounded-lg p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-state-change ease-state-change flex flex-col justify-between gap-4 border border-warm-border">
+                  <article className="h-full bg-pure-white rounded-lg p-5 xl:p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-state-change ease-state-change flex flex-col justify-between gap-3 xl:gap-3.5 border border-warm-border">
                     <div className="flex flex-col gap-4">
                       <div className="rounded-md overflow-hidden bg-soft-beige">
                         <ResilientImage
                           src={bread.image}
                           alt={bread.alt}
                           fallbackLabel={bread.name}
-                          className="w-full h-56 object-cover"
+                          className="w-full h-56 xl:h-[240px] 2xl:h-[260px] min-[1920px]:h-[280px] object-cover"
                         />
                       </div>
-                      <header className="flex flex-col gap-1">
+                      <header className="flex flex-col gap-1.5">
                         <div className="flex items-baseline justify-between gap-2">
-                          <h3 className="font-headline font-semibold text-headline-sm text-deep-chocolate-brown">
+                          <h3 className="font-headline font-semibold text-headline-sm xl:text-[21px] text-deep-chocolate-brown">
                             {bread.name}
                           </h3>
                           <p className="font-body font-semibold text-title-lg text-terracotta-dark tabular-nums shrink-0">
                             {formatNaira(bread.price)}
                           </p>
                         </div>
-                        <p className="font-body text-body-sm text-warm-muted">
+                        <p className="font-body text-body-sm xl:text-[15px] xl:leading-relaxed text-warm-muted">
                           {bread.description}
                         </p>
                       </header>
@@ -202,10 +204,10 @@ export function CakeMenu({ activeFilter, onFilterChange, orderItems, onAddToOrde
                         href={WHATSAPP_ORDER_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2 whitespace-nowrap"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 min-h-[42px] rounded-xl bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2 whitespace-nowrap"
                       >
                         <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                        <span className="font-body text-label-lg font-semibold">
+                        <span className="font-body text-[14px] leading-snug font-semibold">
                           Order on WhatsApp
                         </span>
                       </a>
