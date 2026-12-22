@@ -53,7 +53,6 @@ export function CtaAndFooter({ onWhatsAppCheckout }) {
               <img
                 src={BRAND_LOGO_URL}
                 alt="theBatter logo"
-                referrerPolicy="no-referrer"
                 className="h-9 w-auto object-contain"
               />
             </a>

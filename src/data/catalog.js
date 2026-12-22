@@ -8,8 +8,7 @@ export const INSTAGRAM_URL = 'https://instagram.com/thebatterllc';
 export const BUSINESS_HOURS = '7am - 9pm Daily';
 export const BUSINESS_ADDRESS = 'Oyibo Crescent, Zamani Estate, Abacha Road, Karu.';
 
-export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBw0gaVPzgsGIY8PO-GIFhHtWj0vYOtdullCtb0ZHOg0IT1QxXM0LLQnk-_bci98lUFZnelcvfF-7eyx65ahp6twqAkxbEKgTxxCiOnzXprQivs7Gz-1ikDx9dikFgRWO6nTD1ju96ft_dS1smWVrSxuDMMsRpDx1r5a3vPw3BuetxPy1xlbyMkM0jDTToeKJl8WlSdBtqH9KJ3OkGf2QGgAIbx32SyxcqGfH0EZFSwzSA-MoTjJDuq1HFV';
+export const BRAND_LOGO_URL = '/logo.png';
 
 export const HERO_CAKE_IMAGE_URL =
   'https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1200&q=80';

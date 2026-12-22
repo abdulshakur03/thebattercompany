@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
-import { BRAND_LOGO_URL } from '../data/catalog';
 
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
@@ -30,10 +29,9 @@ export function Navbar({ orderCount, onOpenCart, onResetFilterForAnchor }) {
           aria-label="theBatter Home"
         >
           <img
-            src={BRAND_LOGO_URL}
+            src="/assets/aistudio/thebatter-06.jpg_7af7520b.jpeg"
             alt="theBatter logo"
-            referrerPolicy="no-referrer"
-            className="h-10 md:h-11 w-auto object-contain"
+            className="h-9 sm:h-10 md:h-11 w-auto object-contain"
           />
         </a>
 
