@@ -116,26 +116,88 @@
   animation: heroFloat 4s ease-in-out infinite;
 }
 
-.reveal-section {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes aosFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.reveal-section.is-visible {
+@keyframes aosPopUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aosZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Default visible state when JS is unavailable or fails */
+.aos-heading,
+.aos-card,
+.aos-zoom {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+
+/* Only hide elements before reveal when JS executed successfully */
+.js-aos-ready .aos-heading {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.js-aos-ready .aos-card {
+  opacity: 0;
+  transform: translateY(24px) scale(0.95);
+}
+
+.js-aos-ready .aos-zoom {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+/* Trigger animations once when the parent section gains .is-visible */
+.js-aos-ready .is-visible .aos-heading {
+  animation: aosFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--aos-delay, 0ms) both;
+}
+
+.js-aos-ready .is-visible .aos-card {
+  animation: aosPopUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--aos-delay, 0ms) both;
+}
+
+.js-aos-ready .is-visible .aos-zoom {
+  animation: aosZoomIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--aos-delay, 0ms) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-float {
     animation: none;
   }
-  .reveal-section {
+  .js-aos-ready .aos-heading,
+  .js-aos-ready .aos-card,
+  .js-aos-ready .aos-zoom,
+  .js-aos-ready .is-visible .aos-heading,
+  .js-aos-ready .is-visible .aos-card,
+  .js-aos-ready .is-visible .aos-zoom {
     opacity: 1;
     transform: none;
-    transition: none;
+    animation: none;
   }
 }

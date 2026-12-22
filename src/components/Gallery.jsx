@@ -9,12 +9,10 @@ export function Gallery({ onSelectImage }) {
     <section
       id="gallery"
       ref={ref}
-      className={`bg-pure-white py-section-sm md:py-section-lg reveal-section ${
-        isVisible ? 'is-visible' : ''
-      }`}
+      className={`bg-pure-white py-section-sm md:py-section-lg ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
-        <div className="max-w-2xl mb-10 flex flex-col gap-3">
+        <div className="aos-heading max-w-2xl mb-10 flex flex-col gap-3">
           <span className="font-body text-label-md font-semibold text-terracotta-dark uppercase tracking-wider">
             From Our Kitchen
           </span>
@@ -29,7 +27,8 @@ export function Gallery({ onSelectImage }) {
               key={item.id}
               type="button"
               onClick={() => onSelectImage(index)}
-              className="group relative block w-full overflow-hidden rounded-lg bg-soft-beige break-inside-avoid cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2"
+              style={{ '--aos-delay': `${120 + index * 100}ms` }}
+              className="aos-zoom group relative block w-full overflow-hidden rounded-lg bg-soft-beige break-inside-avoid cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2"
             >
               <ResilientImage
                 src={item.image}

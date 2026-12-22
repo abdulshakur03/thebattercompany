@@ -30,12 +30,10 @@ export function HowItWorks() {
   return (
     <section
       ref={ref}
-      className={`bg-soft-beige py-section-sm md:py-section-lg reveal-section ${
-        isVisible ? 'is-visible' : ''
-      }`}
+      className={`bg-soft-beige py-section-sm md:py-section-lg ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
-        <div className="text-center max-w-2xl mx-auto mb-12 flex flex-col gap-3">
+        <div className="aos-heading text-center max-w-2xl mx-auto mb-12 flex flex-col gap-3">
           <span className="font-body text-label-md font-semibold text-terracotta-dark uppercase tracking-wider">
             Simple Ordering
           </span>
@@ -45,10 +43,11 @@ export function HowItWorks() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {STEPS.map((step) => (
+          {STEPS.map((step, index) => (
             <div
               key={step.number}
-              className="h-full bg-pure-white rounded-lg p-8 shadow-sm flex flex-col items-start gap-4"
+              className="aos-card h-full bg-pure-white rounded-lg p-8 shadow-sm flex flex-col items-start gap-4"
+              style={{ '--aos-delay': `${120 + index * 100}ms` }}
             >
               <div
                 className={`w-12 h-12 rounded-full flex items-center justify-center font-headline font-bold text-title-lg tabular-nums ${step.badgeClass}`}

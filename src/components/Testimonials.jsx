@@ -27,12 +27,10 @@ export function Testimonials() {
     <section
       id="reviews"
       ref={ref}
-      className={`bg-warm-cream py-section-sm md:py-section-lg reveal-section ${
-        isVisible ? 'is-visible' : ''
-      }`}
+      className={`bg-warm-cream py-section-sm md:py-section-lg ${isVisible ? 'is-visible' : ''}`}
     >
       <div className="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
-        <div className="text-center max-w-xl mx-auto mb-10 flex flex-col gap-3">
+        <div className="aos-heading text-center max-w-xl mx-auto mb-10 flex flex-col gap-3">
           <span className="font-body text-label-md font-semibold text-terracotta-dark uppercase tracking-wider">
             Client Love
           </span>
@@ -42,7 +40,8 @@ export function Testimonials() {
         </div>
 
         <div
-          className="relative bg-pure-white rounded-xl p-6 md:p-10 shadow-md border border-warm-border overflow-hidden"
+          className="aos-card relative bg-pure-white rounded-xl p-6 md:p-10 shadow-md border border-warm-border overflow-hidden"
+          style={{ '--aos-delay': '140ms' }}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >

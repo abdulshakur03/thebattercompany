@@ -11,44 +11,58 @@ import { InstagramIcon, TikTokIcon, WhatsAppIcon } from './BrandIcons';
 import { useRevealOnScroll } from '../hooks/useRevealOnScroll';
 
 export function CtaAndFooter({ onWhatsAppCheckout }) {
-  const { ref, isVisible } = useRevealOnScroll();
+  const { ref: ctaRef, isVisible: ctaVisible } = useRevealOnScroll();
+  const { ref: footerRef, isVisible: footerVisible } = useRevealOnScroll({ threshold: 0.05 });
 
   return (
     <>
       <section
         id="order-cta"
-        ref={ref}
-        className={`bg-deep-chocolate-brown text-pure-white py-section-sm md:py-section-lg reveal-section ${
-          isVisible ? 'is-visible' : ''
+        ref={ctaRef}
+        className={`bg-deep-chocolate-brown text-pure-white py-section-sm md:py-section-lg ${
+          ctaVisible ? 'is-visible' : ''
         }`}
       >
         <div className="max-w-4xl mx-auto px-page-margin md:px-gutter-xl text-center flex flex-col items-center gap-6">
-          <span className="font-body text-label-md font-semibold text-soft-beige uppercase tracking-wider">
+          <span className="aos-heading font-body text-label-md font-semibold text-soft-beige uppercase tracking-wider">
             Bespoke &amp; Same-Week Orders
           </span>
-          <h2 className="font-headline font-bold text-display-lg-mobile md:text-headline-lg text-pure-white text-balance">
+          <h2
+            className="aos-heading font-headline font-bold text-display-lg-mobile md:text-headline-lg text-pure-white text-balance"
+            style={{ '--aos-delay': '80ms' }}
+          >
             Ready to taste happiness?
           </h2>
-          <p className="font-body text-body-lg text-soft-beige max-w-prose">
+          <p
+            className="aos-heading font-body text-body-lg text-soft-beige max-w-prose"
+            style={{ '--aos-delay': '160ms' }}
+          >
             Tell us your occasion, flavor, and delivery date—we’ll bake a centerpiece worth
             celebrating.
           </p>
-          <a
-            href={WHATSAPP_ORDER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onWhatsAppCheckout}
-            className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-burnt-orange text-pure-white hover:bg-pure-white hover:text-deep-chocolate-brown transition-colors duration-state-change shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-beige whitespace-nowrap"
-          >
-            <WhatsAppIcon className="w-5 h-5" />
-            <span className="font-body text-label-lg font-semibold">Order on WhatsApp</span>
-          </a>
+          <div className="aos-card" style={{ '--aos-delay': '240ms' }}>
+            <a
+              href={WHATSAPP_ORDER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onWhatsAppCheckout}
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-burnt-orange text-pure-white hover:bg-pure-white hover:text-deep-chocolate-brown transition-colors duration-state-change shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-beige whitespace-nowrap"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
+              <span className="font-body text-label-lg font-semibold">Order on WhatsApp</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <footer className="bg-deep-chocolate-brown text-warm-cream border-t border-chocolate-hover pt-14 pb-24 md:pb-12">
+      <footer
+        ref={footerRef}
+        className={`bg-deep-chocolate-brown text-warm-cream border-t border-chocolate-hover pt-14 pb-24 md:pb-12 ${
+          footerVisible ? 'is-visible' : ''
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-chocolate-hover">
-          <div className="flex flex-col gap-4">
+          <div className="aos-card flex flex-col gap-4" style={{ '--aos-delay': '0ms' }}>
             <a href="#home" className="inline-block w-fit bg-warm-cream px-3.5 py-2 rounded-sm">
               <img
                 src={BRAND_LOGO_URL}
@@ -61,7 +75,7 @@ export function CtaAndFooter({ onWhatsAppCheckout }) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="aos-card flex flex-col gap-3" style={{ '--aos-delay': '100ms' }}>
             <h3 className="font-body font-semibold text-title-md text-pure-white">Quick Links</h3>
             <nav className="flex flex-col gap-2" aria-label="Footer links">
               <a
@@ -103,7 +117,7 @@ export function CtaAndFooter({ onWhatsAppCheckout }) {
             </nav>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="aos-card flex flex-col gap-3" style={{ '--aos-delay': '200ms' }}>
             <h3 className="font-body font-semibold text-title-md text-pure-white">
               Visit &amp; Hours
             </h3>
@@ -122,7 +136,7 @@ export function CtaAndFooter({ onWhatsAppCheckout }) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3">
+          <div className="aos-card flex flex-col gap-3" style={{ '--aos-delay': '300ms' }}>
             <h3 className="font-body font-semibold text-title-md text-pure-white">
               Connect With Us
             </h3>
