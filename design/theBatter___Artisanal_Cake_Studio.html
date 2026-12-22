@@ -1,0 +1,1196 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>theBatter — Cakes That Steal The Show</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="135d9850ce09107d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-chocolate-brown': '#5C2410',
+        'burnt-orange': '#B95A22',
+        'warm-cream': '#FFFBF2',
+        'soft-beige': '#F5E8D6',
+        'pure-white': '#FFFFFF',
+        'chocolate-hover': '#723520',
+        'chocolate-deep': '#390C00',
+        'terracotta-dark': '#9C440B',
+        'terracotta-tint': '#FFEDE6',
+        'warm-ink': '#251914',
+        'warm-muted': '#6C5A55',
+        'warm-outline': '#D9C2BB',
+        'warm-border': '#E6E2D9',
+        'light-primary': '#5C2410',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#B95A22',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFBF2',
+        'light-on-surface': '#5C2410',
+        'light-surface-container': '#F5E8D6',
+        'light-on-surface-container': '#5C2410',
+        'light-surface-white': '#FFFFFF',
+        'light-on-surface-white': '#251914',
+        'light-on-surface-muted': '#6C5A55',
+        'light-outline': '#D9C2BB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '200ms',
+        'surface-enter': '500ms',
+        'hero-float': '4000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'hero-float': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'hero-float': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-hero-float {
+      animation: heroFloat 4s ease-in-out infinite;
+    }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-hero-float { animation: none; }
+      .reveal-section { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-warm-cream text-warm-ink font-body antialiased selection:bg-burnt-orange selection:text-pure-white">
+
+  <div class="min-h-screen flex flex-col pb-24 md:pb-0">
+
+    <!-- 1. STICKY NAVBAR -->
+    <header class="sticky top-0 z-40 bg-warm-cream border-b border-warm-border">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl h-20 flex items-center justify-between gap-4">
+        <a href="#home" class="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange rounded-sm" aria-label="theBatter Home">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBw0gaVPzgsGIY8PO-GIFhHtWj0vYOtdullCtb0ZHOg0IT1QxXM0LLQnk-_bci98lUFZnelcvfF-7eyx65ahp6twqAkxbEKgTxxCiOnzXprQivs7Gz-1ikDx9dikFgRWO6nTD1ju96ft_dS1smWVrSxuDMMsRpDx1r5a3vPw3BuetxPy1xlbyMkM0jDTToeKJl8WlSdBtqH9KJ3OkGf2QGgAIbx32SyxcqGfH0EZFSwzSA-MoTjJDuq1HFV" alt="theBatter logo" class="h-10 md:h-11 w-auto object-contain" data-stitch-original-src="efa52312e5fddaab===../../uploads/thebatter-06-7af752.jpg">
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Primary navigation">
+          <a href="#home" class="font-body text-label-lg text-deep-chocolate-brown hover:text-terracotta-dark transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#cakes" class="font-body text-label-lg text-deep-chocolate-brown hover:text-terracotta-dark transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Cakes</span>
+          </a>
+          <a href="#why-us" class="font-body text-label-lg text-deep-chocolate-brown hover:text-terracotta-dark transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Why Us</span>
+          </a>
+          <a href="#gallery" class="font-body text-label-lg text-deep-chocolate-brown hover:text-terracotta-dark transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Gallery</span>
+          </a>
+          <a href="#reviews" class="font-body text-label-lg text-deep-chocolate-brown hover:text-terracotta-dark transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Reviews</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <!-- Cart badge pill (updates when user clicks Add to Order) -->
+          <button id="order-summary-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-soft-beige text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white transition-colors duration-state-change cursor-pointer" aria-label="View current order items">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span id="order-count" data-design-text-token="label-md" class="font-body text-label-md tabular-nums">0</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#order-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden md:inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-sm">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Order Now</span>
+          </a>
+
+          <button id="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-soft-beige text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="lg:hidden bg-pure-white border-t border-warm-border px-page-margin py-6">
+        <nav class="flex flex-col gap-4" aria-label="Mobile navigation">
+          <a href="#home" class="mobile-nav-link font-body text-title-md text-deep-chocolate-brown hover:text-terracotta-dark py-1">Home</a>
+          <a href="#cakes" class="mobile-nav-link font-body text-title-md text-deep-chocolate-brown hover:text-terracotta-dark py-1">Cakes</a>
+          <a href="#why-us" class="mobile-nav-link font-body text-title-md text-deep-chocolate-brown hover:text-terracotta-dark py-1">Why Us</a>
+          <a href="#gallery" class="mobile-nav-link font-body text-title-md text-deep-chocolate-brown hover:text-terracotta-dark py-1">Gallery</a>
+          <a href="#reviews" class="mobile-nav-link font-body text-title-md text-deep-chocolate-brown hover:text-terracotta-dark py-1">Reviews</a>
+          <a href="#order-cta" class="mobile-nav-link inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change mt-2">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Order Now</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section id="home" class="bg-warm-cream py-section-sm md:py-section-lg overflow-hidden">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+          <div class="lg:col-span-6 flex flex-col items-start gap-6">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-deep-chocolate-brown text-balance">
+              Cakes That Steal The Show
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-warm-muted max-w-prose text-pretty">
+              Handcrafted daily with real cultured butter, Belgian chocolate, and Madagascar vanilla. From intimate birthdays to grand tiered weddings, every slice is baked to be remembered.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <a href="#order-cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shadow-md">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Order Your Cake</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#cakes" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border-2 border-burnt-orange text-terracotta-dark bg-transparent hover:bg-burnt-orange hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burnt-orange focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">View Our Cakes</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 relative flex justify-center">
+            <div class="relative w-full max-w-lg">
+              <div class="rounded-xl overflow-hidden shadow-xl bg-soft-beige p-3 animate-hero-float">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBovmNuJJhgaV2mX8iaKPn6kjtE81enrnqDJLy_0R4KJ-3dxc_zLDfc5xFuQEdlecIH5kqNdvHzrcwXQWu92flZtd1lOkhZQkYMsC9DbHz5n8BoVjneIjBjG-Ij-TXQBdRr7kV9yZkp8iN10rBTwzMo2_O8u_589xbNEbait8dG1Y0GgtjenRfnxDI2-aoESn-I-aBjE9RDlIIFug-NqaEyM-Az_FCKrVaQF2j_fpbBnVCBmFKk7W6PV5rtxahvVQ" alt="Three-tier artisanal celebration cake with ivory buttercream and caramel drip" class="w-full h-auto aspect-[4/3] object-cover rounded-lg" data-stitch-original-src="54d217214a500d7a===../../images/hero_three_tier_cake.jpg">
+              </div>
+              <div class="absolute -bottom-4 left-4 md:-left-6 bg-pure-white rounded-full px-5 py-3 shadow-lg border border-warm-border flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-title-lg text-burnt-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-deep-chocolate-brown">Freshly Baked Daily</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PERKS / WHY US SECTION -->
+      <section id="why-us" class="bg-pure-white py-section-sm md:py-section-lg reveal-section">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="max-w-2xl mb-12 flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-terracotta-dark uppercase tracking-wider">Why Choose theBatter</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-chocolate-brown text-balance">
+              Crafted With Patience, Butter &amp; Pride
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- Perk 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-soft-beige rounded-lg p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-transform duration-state-change ease-state-change flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-md bg-pure-white text-burnt-orange flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">oven_gen</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">100% Freshly Baked Daily</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-warm-ink">
+                Never frozen. Every sponge is mixed and baked the morning of your celebration for a cloud-soft crumb.
+              </p>
+            </article>
+
+            <!-- Perk 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-soft-beige rounded-lg p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-transform duration-state-change ease-state-change flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-md bg-pure-white text-burnt-orange flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Custom Designs Made For You</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-warm-ink">
+                Tailored tiers, bespoke palette finishes, and custom inscriptions designed around your event theme.
+              </p>
+            </article>
+
+            <!-- Perk 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-soft-beige rounded-lg p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-transform duration-state-change ease-state-change flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-md bg-pure-white text-burnt-orange flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_shipping</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Fast Delivery</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-warm-ink">
+                Chilled, careful doorstep delivery across Ilorin so your cake arrives picture-perfect and right on time.
+              </p>
+            </article>
+
+            <!-- Perk 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-soft-beige rounded-lg p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-transform duration-state-change ease-state-change flex flex-col gap-4">
+              <div class="w-12 h-12 rounded-md bg-pure-white text-burnt-orange flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">eco</span>
+              </div>
+              <header class="flex flex-col gap-1">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Premium Ingredients Only</h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-warm-ink">
+                Pure Belgian cocoa, farm-fresh eggs, Madagascar vanilla pods, and real dairy cream—zero shortcuts.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. BEST SELLERS SECTION -->
+      <section id="cakes" class="bg-warm-cream py-section-sm md:py-section-lg reveal-section">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div class="max-w-xl flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-terracotta-dark uppercase tracking-wider">Signature Menu</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-chocolate-brown text-balance">
+                Our Best-Selling Cakes
+              </h2>
+            </div>
+
+            <!-- Interactive Cake Filter Tabs -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" role="tablist" aria-label="Filter cakes by category" class="flex flex-wrap items-center gap-2.5">
+              <button type="button" role="tab" data-filter="all" aria-selected="true" class="filter-tab px-5 py-2.5 rounded-full bg-deep-chocolate-brown text-pure-white transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">All</span>
+              </button>
+              <button type="button" role="tab" data-filter="birthday" aria-selected="false" class="filter-tab px-5 py-2.5 rounded-full bg-soft-beige text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Birthday</span>
+              </button>
+              <button type="button" role="tab" data-filter="wedding" aria-selected="false" class="filter-tab px-5 py-2.5 rounded-full bg-soft-beige text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Wedding</span>
+              </button>
+              <button type="button" role="tab" data-filter="cupcakes" aria-selected="false" class="filter-tab px-5 py-2.5 rounded-full bg-soft-beige text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Cupcakes</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 6-Cake Product Grid -->
+          <div id="cake-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch">
+            <!-- Cake 1: Chocolate Fudge -->
+            <article data-category="birthday" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="cake-card h-full bg-pure-white rounded-lg p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-4 border border-warm-border">
+              <div class="flex flex-col gap-4">
+                <div class="rounded-md overflow-hidden bg-soft-beige">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAqKzi_LiNJjefsvPUKkCGCL0yrjcFTco4mNV2p2XoQ63CMd_4_QafaGP0SpeMeKIDfekG2vKVR0ChDGVLs_p4mFUG6daq6hOuFh74O3X9xYqh5P0LbDiukkiqVbRoKq0yTpT7L1EMe8W3JvlB1Fe3oobrlwMooVEYj2aCqAVCL23xH4Hnn0n3FqcP2huMrSZrQEeS65SH4TqxhHSrLAe7iR4Qo0-SFWTJjbYtpAZumCz-_j69-2GCzbQCr1trd" alt="Chocolate Fudge cake with glossy ganache drip" class="w-full h-56 object-cover" data-stitch-original-src="cddc37e99b30280c===../../images/cake_chocolate_fudge.jpg">
+                </div>
+                <header class="flex flex-col gap-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Chocolate Fudge</h3>
+                    <p data-design-text-token="title-lg" class="font-body text-title-lg text-terracotta-dark tabular-nums shrink-0">₦45,000</p>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-muted">Triple-layer Belgian cocoa sponge with silky dark chocolate ganache.</p>
+                </header>
+              </div>
+              <footer>
+                <button type="button" data-cake-name="Chocolate Fudge" data-cake-price="45000" class="add-to-order-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Cake 2: Red Velvet -->
+            <article data-category="birthday" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="cake-card h-full bg-pure-white rounded-lg p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-4 border border-warm-border">
+              <div class="flex flex-col gap-4">
+                <div class="rounded-md overflow-hidden bg-soft-beige">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwSB2x7ZP0ZvBOh721vlPvUPgXgNWgZ8HRWYp2mdK20EUbehH8CEU7KnWKvJvqLuOhP4ku1rJKA7cPd_KN1xe6RXAcUPG_R6l_Fph3DXYmvG9TlIbxMTS9EV17284sXMNC5vJyU4ZwgFrpmh_AvxctdJPe9GEtKv_oD7Afu6zWPB8hkSbCUOzI8u5fNmCiIpXqMMggVr80_ZzrtzjyI1kDCsl_zkg2SK3W26TkwySzONQ9fWp2Ff3623g" alt="Red Velvet layer cake with whipped cream cheese frosting" class="w-full h-56 object-cover" data-stitch-original-src="d5637e879978fe91===../../images/cake_red_velvet.jpg">
+                </div>
+                <header class="flex flex-col gap-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Red Velvet</h3>
+                    <p data-design-text-token="title-lg" class="font-body text-title-lg text-terracotta-dark tabular-nums shrink-0">₦48,000</p>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-muted">Velvety cocoa-buttermilk sponge layered with whipped cream cheese frosting.</p>
+                </header>
+              </div>
+              <footer>
+                <button type="button" data-cake-name="Red Velvet" data-cake-price="48000" class="add-to-order-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Cake 3: Vanilla Dream -->
+            <article data-category="birthday" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="cake-card h-full bg-pure-white rounded-lg p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-4 border border-warm-border">
+              <div class="flex flex-col gap-4">
+                <div class="rounded-md overflow-hidden bg-soft-beige">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZGub7MaV6s3AS-jh_ejPRI7LYFnrEOK1sQ673AdK_x1F1gG9gDYmzaR9k40z-Fb4Dd4VxayWjKQKJIkLPWjEz7KE6dT8-lfRIWtpCaW5H3ZjvW3Bh5kDx73X0SiNGJduMGuzxHlLmjTzfxc9oBDkN7Ni5Y2EJOYH1XT8uf8zxp25Dn-rN82jXHP5f15uUvP1mQJL-WT4AT6Wc1c7y6EYeosu7v0jLb7t2eOrAs63b4-FR1qB7Fvg4Iv_sDg" alt="Vanilla Dream cake with Swiss meringue buttercream" class="w-full h-56 object-cover" data-stitch-original-src="f4e3398e98f316d6===../../images/cake_vanilla_dream.jpg">
+                </div>
+                <header class="flex flex-col gap-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Vanilla Dream</h3>
+                    <p data-design-text-token="title-lg" class="font-body text-title-lg text-terracotta-dark tabular-nums shrink-0">₦40,000</p>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-muted">Madagascar vanilla bean sponge finished in light Swiss meringue buttercream.</p>
+                </header>
+              </div>
+              <footer>
+                <button type="button" data-cake-name="Vanilla Dream" data-cake-price="40000" class="add-to-order-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Cake 4: Wedding Cake -->
+            <article data-category="wedding" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="cake-card h-full bg-pure-white rounded-lg p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-4 border border-warm-border">
+              <div class="flex flex-col gap-4">
+                <div class="rounded-md overflow-hidden bg-soft-beige">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnqeY3PGuEM89D568R1RI-eg94_U6YGs_roRp-3SzIvuHQVW04dNMHFICOSnJfWAhQkzqDnRdba2Wb1Eyz0uTq2IXYtynHVmR_5iMXbn0cYOahn6XIajDpFX4UVbT0QEGJAH5jLbs-SH7TJ-9q4vRpegMsbLR5kFGmYUCQTTt0mIampreIRuqeaUxJY2qCd25KPK8keHh05eLOfE-uzj0j1sNQnZgscMpa6nY9C9Rg5Swwn8x7JIO7n9dVvAXV" alt="Three-tier ivory floral Wedding Cake" class="w-full h-56 object-cover" data-stitch-original-src="02d60c0da321dcc8===../../images/cake_wedding_floral.jpg">
+                </div>
+                <header class="flex flex-col gap-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Wedding Cake</h3>
+                    <p data-design-text-token="title-lg" class="font-body text-title-lg text-terracotta-dark tabular-nums shrink-0">₦185,000</p>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-muted">Bespoke three-tier ivory buttercream centerpiece with custom floral styling.</p>
+                </header>
+              </div>
+              <footer>
+                <button type="button" data-cake-name="Wedding Cake" data-cake-price="185000" class="add-to-order-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Cake 5: Birthday Drip Cake -->
+            <article data-category="birthday" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="cake-card h-full bg-pure-white rounded-lg p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-4 border border-warm-border">
+              <div class="flex flex-col gap-4">
+                <div class="rounded-md overflow-hidden bg-soft-beige">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYsMEy2O05BahkyvONwH-qF90SYLz-HojfhTljoBnkuUquZsaFoQaDWaYJstUHIuoWMKBb4SJk2AJ3Uc7n7oAn2D-kWvEjb8MkIhYDfx2TIVnqXRrkAyf5GEqM-BozraJiap-7s9uURMQUIf8_Ey4EO0HbKgh5U8D__LDwCvpy0_ea9FYoM9LzLBChmLB12JxvroHokPmfA6MOrNl-HDyJovZXNir9vwNtcaihsyLVtceAzOXP3xUm-cp7CQ" alt="Birthday Drip Cake with caramel drip and truffles" class="w-full h-56 object-cover" data-stitch-original-src="4af688eb54ccff62===../../images/cake_birthday_drip.jpg">
+                </div>
+                <header class="flex flex-col gap-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Birthday Drip Cake</h3>
+                    <p data-design-text-token="title-lg" class="font-body text-title-lg text-terracotta-dark tabular-nums shrink-0">₦55,000</p>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-muted">Salted caramel drip over hazelnut sponge, crowned with handmade truffles.</p>
+                </header>
+              </div>
+              <footer>
+                <button type="button" data-cake-name="Birthday Drip Cake" data-cake-price="55000" class="add-to-order-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Cake 6: Cupcake Box -->
+            <article data-category="cupcakes" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="cake-card h-full bg-pure-white rounded-lg p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-transform duration-state-change ease-state-change flex flex-col justify-between gap-4 border border-warm-border">
+              <div class="flex flex-col gap-4">
+                <div class="rounded-md overflow-hidden bg-soft-beige">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTmtYXDaWfyLpLijAoKWPrccvW0Em_8qV2wUK1eaAinGSb3ejcBaz5OP_NZ1XH3YMIE9u1YVamaXnnEdA-2t5ka2mxhtgbOYsnbMGNBEEnQLFpXBQjlMLdKVSuVM7NA1d04Dkn0YMJeyPxss2K1_AQSUcYk0N5sA2Azm79fmRIsQRmZbrzilzz2sTeRQBYQwus4Js4gPEF8gUHmyj2hh4Fl95M5JTnQOABXitqNcWJyr6knu8SiqfLo7IK" alt="Luxury Cupcake Box of 12 assorted gourmet cupcakes" class="w-full h-56 object-cover" data-stitch-original-src="694d4c3b36afcab6===../../images/cake_cupcake_box.jpg">
+                </div>
+                <header class="flex flex-col gap-1">
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Cupcake Box</h3>
+                    <p data-design-text-token="title-lg" class="font-body text-title-lg text-terracotta-dark tabular-nums shrink-0">₦18,500</p>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-muted">Box of 12 assorted gourmet cupcakes in chocolate, caramel, and vanilla bean.</p>
+                </header>
+              </div>
+              <footer>
+                <button type="button" data-cake-name="Cupcake Box" data-cake-price="18500" class="add-to-order-btn w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                  <span data-design-text-token="label-lg" class="font-body text-label-lg">Add to Order</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. GALLERY SECTION (Masonry + Hover Zoom + Lightbox) -->
+      <section id="gallery" class="bg-pure-white py-section-sm md:py-section-lg reveal-section">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="max-w-2xl mb-10 flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-terracotta-dark uppercase tracking-wider">From Our Kitchen</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-chocolate-brown text-balance">
+              Celebrations We’ve Sweetened
+            </h2>
+          </div>
+
+          <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+            <button type="button" data-lightbox-src="../../images/hero_three_tier_cake.jpg" data-lightbox-caption="Three-Tier Caramel &amp; Hazelnut Anniversary Cake" class="gallery-item group relative block w-full overflow-hidden rounded-lg bg-soft-beige break-inside-avoid cursor-pointer text-left">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBovmNuJJhgaV2mX8iaKPn6kjtE81enrnqDJLy_0R4KJ-3dxc_zLDfc5xFuQEdlecIH5kqNdvHzrcwXQWu92flZtd1lOkhZQkYMsC9DbHz5n8BoVjneIjBjG-Ij-TXQBdRr7kV9yZkp8iN10rBTwzMo2_O8u_589xbNEbait8dG1Y0GgtjenRfnxDI2-aoESn-I-aBjE9RDlIIFug-NqaEyM-Az_FCKrVaQF2j_fpbBnVCBmFKk7W6PV5rtxahvVQ" alt="Three-Tier Caramel &amp; Hazelnut Anniversary Cake" class="w-full h-auto object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="54d217214a500d7a===../../images/hero_three_tier_cake.jpg">
+              <div class="absolute inset-x-0 bottom-0 bg-deep-chocolate-brown/85 text-pure-white px-4 py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-state-change">
+                <p data-design-text-token="label-lg" class="font-body text-label-lg">Three-Tier Caramel &amp; Hazelnut</p>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-src="../../images/gallery_caramel_layer.jpg" data-lightbox-caption="Salted Caramel Pecan Layer Cake" class="gallery-item group relative block w-full overflow-hidden rounded-lg bg-soft-beige break-inside-avoid cursor-pointer text-left">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvww75WXXqjTlSAUNv5XCt6m5SihmHduo6_wUYxE4RegaBsR4Z7wXrxxjcpyWMR3dThFBlrd5JF_NgZtbG_0moKIITVvzqXVSNuNeCbo4YS-e83_rw1JaHZ9MdzQqiBLYccVws3YjsBjqIl_B6ZTpxpWveRiQippV7Od2LkMgwtZr0oOjnHGP5E51gbfXxJTJ_9yRqCt_SMoaRPMZ1RCKaMR3HkQFHcrdw5m208uaT6R5g94RwjRm0JHYGaquhgUg" alt="Salted Caramel Pecan Layer Cake" class="w-full h-auto object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="8cad9e80adefa4ae===../../images/gallery_caramel_layer.jpg">
+              <div class="absolute inset-x-0 bottom-0 bg-deep-chocolate-brown/85 text-pure-white px-4 py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-state-change">
+                <p data-design-text-token="label-lg" class="font-body text-label-lg">Salted Caramel Pecan Layer</p>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-src="../../images/cake_wedding_floral.jpg" data-lightbox-caption="Ivory Botanical Three-Tier Wedding Cake" class="gallery-item group relative block w-full overflow-hidden rounded-lg bg-soft-beige break-inside-avoid cursor-pointer text-left">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnqeY3PGuEM89D568R1RI-eg94_U6YGs_roRp-3SzIvuHQVW04dNMHFICOSnJfWAhQkzqDnRdba2Wb1Eyz0uTq2IXYtynHVmR_5iMXbn0cYOahn6XIajDpFX4UVbT0QEGJAH5jLbs-SH7TJ-9q4vRpegMsbLR5kFGmYUCQTTt0mIampreIRuqeaUxJY2qCd25KPK8keHh05eLOfE-uzj0j1sNQnZgscMpa6nY9C9Rg5Swwn8x7JIO7n9dVvAXV" alt="Ivory Botanical Three-Tier Wedding Cake" class="w-full h-auto object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="02d60c0da321dcc8===../../images/cake_wedding_floral.jpg">
+              <div class="absolute inset-x-0 bottom-0 bg-deep-chocolate-brown/85 text-pure-white px-4 py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-state-change">
+                <p data-design-text-token="label-lg" class="font-body text-label-lg">Ivory Botanical Wedding Tier</p>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-src="../../images/gallery_espresso_torte.jpg" data-lightbox-caption="Mocha Espresso Buttercream Torte" class="gallery-item group relative block w-full overflow-hidden rounded-lg bg-soft-beige break-inside-avoid cursor-pointer text-left">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCi4ZEaUgLyxQJFM8MtkZpSHpuCemvlZCumCjm4k7_IlmlAiOw7aas_SsWpZQXtDmAlx4uZAo314qunjfUc3eoAjtwT9N7CL6oWdxGGPztl5-pxxvOScsuDkPnzSqBIt_Gm7WctEtrZdXd9gebWS45nPKFyBnEGZaMjTXeaPuTbSJmxFpWmGD9BEVZzCCq5Ljm6BfMJaaDG51G64F_CcxeHvZ94Wc2aQ2b6vPZxZr6_wt9Mmnl9sj23YW2vKQvAP1f0" alt="Mocha Espresso Buttercream Torte" class="w-full h-auto object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="f627159814f20249===../../images/gallery_espresso_torte.jpg">
+              <div class="absolute inset-x-0 bottom-0 bg-deep-chocolate-brown/85 text-pure-white px-4 py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-state-change">
+                <p data-design-text-token="label-lg" class="font-body text-label-lg">Mocha Espresso Torte</p>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-src="../../images/cake_birthday_drip.jpg" data-lightbox-caption="Golden Truffle Birthday Drip Cake" class="gallery-item group relative block w-full overflow-hidden rounded-lg bg-soft-beige break-inside-avoid cursor-pointer text-left">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYsMEy2O05BahkyvONwH-qF90SYLz-HojfhTljoBnkuUquZsaFoQaDWaYJstUHIuoWMKBb4SJk2AJ3Uc7n7oAn2D-kWvEjb8MkIhYDfx2TIVnqXRrkAyf5GEqM-BozraJiap-7s9uURMQUIf8_Ey4EO0HbKgh5U8D__LDwCvpy0_ea9FYoM9LzLBChmLB12JxvroHokPmfA6MOrNl-HDyJovZXNir9vwNtcaihsyLVtceAzOXP3xUm-cp7CQ" alt="Golden Truffle Birthday Drip Cake" class="w-full h-auto object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="4af688eb54ccff62===../../images/cake_birthday_drip.jpg">
+              <div class="absolute inset-x-0 bottom-0 bg-deep-chocolate-brown/85 text-pure-white px-4 py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-state-change">
+                <p data-design-text-token="label-lg" class="font-body text-label-lg">Golden Truffle Birthday Drip</p>
+              </div>
+            </button>
+
+            <button type="button" data-lightbox-src="../../images/cake_cupcake_box.jpg" data-lightbox-caption="Assorted Gourmet Cupcake Gift Box" class="gallery-item group relative block w-full overflow-hidden rounded-lg bg-soft-beige break-inside-avoid cursor-pointer text-left">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTmtYXDaWfyLpLijAoKWPrccvW0Em_8qV2wUK1eaAinGSb3ejcBaz5OP_NZ1XH3YMIE9u1YVamaXnnEdA-2t5ka2mxhtgbOYsnbMGNBEEnQLFpXBQjlMLdKVSuVM7NA1d04Dkn0YMJeyPxss2K1_AQSUcYk0N5sA2Azm79fmRIsQRmZbrzilzz2sTeRQBYQwus4Js4gPEF8gUHmyj2hh4Fl95M5JTnQOABXitqNcWJyr6knu8SiqfLo7IK" alt="Assorted Gourmet Cupcake Gift Box" class="w-full h-auto object-cover transition-transform duration-surface-enter group-hover:scale-105" data-stitch-original-src="694d4c3b36afcab6===../../images/cake_cupcake_box.jpg">
+              <div class="absolute inset-x-0 bottom-0 bg-deep-chocolate-brown/85 text-pure-white px-4 py-3 translate-y-full group-hover:translate-y-0 transition-transform duration-state-change">
+                <p data-design-text-token="label-lg" class="font-body text-label-lg">Gourmet Cupcake Gift Box</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. HOW IT WORKS SECTION -->
+      <section class="bg-soft-beige py-section-sm md:py-section-lg reveal-section">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="text-center max-w-2xl mx-auto mb-12 flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-terracotta-dark uppercase tracking-wider">Simple Ordering</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-chocolate-brown text-balance">
+              How It Works
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- Step 1 -->
+            <div class="h-full bg-pure-white rounded-lg p-8 shadow-sm flex flex-col items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-deep-chocolate-brown text-pure-white flex items-center justify-center font-headline text-title-lg tabular-nums">1</div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">1. Pick Your Cake</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-warm-muted">
+                Browse our signature flavors or choose a custom tiered design for your birthday, wedding, or dinner party.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="h-full bg-pure-white rounded-lg p-8 shadow-sm flex flex-col items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-burnt-orange text-pure-white flex items-center justify-center font-headline text-title-lg tabular-nums">2</div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">2. Customize &amp; Order on WhatsApp</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-warm-muted">
+                Send us your size, inscription note, and delivery date directly on WhatsApp—our bakers confirm within minutes.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="h-full bg-pure-white rounded-lg p-8 shadow-sm flex flex-col items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-deep-chocolate-brown text-pure-white flex items-center justify-center font-headline text-title-lg tabular-nums">3</div>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">3. We Bake &amp; Deliver</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-warm-muted">
+                We bake your cake fresh that morning and deliver it chilled to your doorstep, ready to steal the show.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. TESTIMONIALS SECTION (Auto-sliding Carousel) -->
+      <section id="reviews" class="bg-warm-cream py-section-sm md:py-section-lg reveal-section">
+        <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-xl">
+          <div class="text-center max-w-xl mx-auto mb-10 flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-terracotta-dark uppercase tracking-wider">Client Love</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-deep-chocolate-brown text-balance">
+              Sweet Words From Happy Tables
+            </h2>
+          </div>
+
+          <div class="relative bg-pure-white rounded-xl p-6 md:p-10 shadow-md border border-warm-border overflow-hidden">
+            <div id="testimonial-track" class="flex transition-transform duration-surface-enter ease-surface-enter">
+              <!-- Review 1 -->
+              <article class="testimonial-slide w-full shrink-0 flex flex-col items-center text-center gap-5 px-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvZz09ttBgvxdMju_0NNI__1v25-f3Km0a1qH4q0fOTqMWfmemhpttwxoQP4JHV_DGQBkp6bHyJc2KagcYxnVq5BL5MZ76XOTCEru1ywQ3U7MgDYvUAhpPqGaGDbGHHQDGR910TCWtyOC1O0_LJucN6TYkdtydBsao-u0fLu0kt0_SUhCYMlk-fzHBZq-l-UgAZbUVWZdfuFZKpN7h78Tm96xUYKH8X6f-eGCT9bqNeY5aacDtu1O0HIc" alt="Amaka Okafor" class="w-20 h-20 rounded-full object-cover border-2 border-soft-beige shadow-sm" data-stitch-original-src="88d32621aca71093===../../images/avatar_review_1.jpg">
+                <div class="flex items-center gap-1 text-burnt-orange" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <blockquote data-design-text-token="body-lg" class="font-body text-body-lg text-warm-ink max-w-prose">
+                  “The Chocolate Fudge cake for my sister’s 30th was unreal—moist, rich, and not overly sweet. Every single guest asked where we ordered from.”
+                </blockquote>
+                <div>
+                  <p data-design-text-token="title-md" class="font-body text-title-md text-deep-chocolate-brown">Amaka Okafor</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-muted">GRA, Ilorin</p>
+                </div>
+              </article>
+
+              <!-- Review 2 -->
+              <article class="testimonial-slide w-full shrink-0 flex flex-col items-center text-center gap-5 px-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-2nKk5V4m0q9B-xlaD5n8rIctPYsk-XsBVzL2G9yuqol1FvydpJkKJcjhwZ0jJCatwOijUdwdWvkDy3sk6eldIN5f7FpaDAUnUHia_N2pr-fYnBOu0epF6TmVhEqG3cRn7HhzQzhteYpcVEhM3VTHF8wVJeNvQrSNmv694XHkl04_vVkvoTcaN9v43qwPzU5x4Sm8LFYHyXHsWMfDQkWpepczmLtIG0FBSKxDfVlrmCJDiR-iTJaKHg" alt="Tunde Adeyemi" class="w-20 h-20 rounded-full object-cover border-2 border-soft-beige shadow-sm" data-stitch-original-src="1225aa7935e65c3b===../../images/avatar_review_2.jpg">
+                <div class="flex items-center gap-1 text-burnt-orange" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <blockquote data-design-text-token="body-lg" class="font-body text-body-lg text-warm-ink max-w-prose">
+                  “Ordered the Birthday Drip Cake on WhatsApp in five minutes. It arrived right on schedule in Ilorin, looking even better than the photos.”
+                </blockquote>
+                <div>
+                  <p data-design-text-token="title-md" class="font-body text-title-md text-deep-chocolate-brown">Tunde Adeyemi</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-muted">Tanke, Ilorin</p>
+                </div>
+              </article>
+
+              <!-- Review 3 -->
+              <article class="testimonial-slide w-full shrink-0 flex flex-col items-center text-center gap-5 px-2">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqSgQIN5abjKq3uGwXHqRZYqivocEz9_UqwewDmKNItVv7MZSfgaYJTusZE6pMPfhVszyyy9pLE7jHdRpAlXinZWVEUQz2P7Hg8gZW95M7w_SjmBIpH7pRaIRJhLXZRakiRmrARIwOlPbiZFwEl8ksl082tIAexECn5OkMrpuxGGuzyw2GzTcJWthnazP8yVlcKhj_DvsKfntCbfS4nFZ6CTQagoiLGvVOvvZ2PiyEATN3eErBJbTvAD4" alt="Zainab Bello" class="w-20 h-20 rounded-full object-cover border-2 border-soft-beige shadow-sm" data-stitch-original-src="70134df7a7ab62aa===../../images/avatar_review_3.jpg">
+                <div class="flex items-center gap-1 text-burnt-orange" aria-label="5 out of 5 stars">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                </div>
+                <blockquote data-design-text-token="body-lg" class="font-body text-body-lg text-warm-ink max-w-prose">
+                  “theBatter crafted our three-tier Vanilla Dream wedding cake. The buttercream finish was flawless and the vanilla bean flavor was unforgettable.”
+                </blockquote>
+                <div>
+                  <p data-design-text-token="title-md" class="font-body text-title-md text-deep-chocolate-brown">Zainab Bello</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-warm-muted">Irewolede, Ilorin</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Carousel Controls -->
+            <div class="mt-8 flex items-center justify-center gap-4">
+              <button id="prev-review" type="button" aria-label="Previous review" class="w-10 h-10 rounded-full bg-soft-beige text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white transition-colors duration-state-change flex items-center justify-center cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+
+              <div class="flex items-center gap-2" role="tablist" aria-label="Choose review">
+                <button type="button" data-slide="0" aria-label="Review 1" class="review-dot w-3 h-3 rounded-full bg-deep-chocolate-brown transition-colors cursor-pointer"></button>
+                <button type="button" data-slide="1" aria-label="Review 2" class="review-dot w-3 h-3 rounded-full bg-warm-outline transition-colors cursor-pointer"></button>
+                <button type="button" data-slide="2" aria-label="Review 3" class="review-dot w-3 h-3 rounded-full bg-warm-outline transition-colors cursor-pointer"></button>
+              </div>
+
+              <button id="next-review" type="button" aria-label="Next review" class="w-10 h-10 rounded-full bg-soft-beige text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white transition-colors duration-state-change flex items-center justify-center cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. BIG CTA BANNER -->
+      <section id="order-cta" class="bg-deep-chocolate-brown text-pure-white py-section-sm md:py-section-lg reveal-section">
+        <div class="max-w-4xl mx-auto px-page-margin md:px-gutter-xl text-center flex flex-col items-center gap-6">
+          <span data-design-text-token="label-md" class="font-body text-label-md text-soft-beige uppercase tracking-wider">Bespoke &amp; Same-Week Orders</span>
+          <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-headline-lg text-pure-white text-balance">
+            Ready to taste happiness?
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-soft-beige max-w-prose">
+            Tell us your occasion, flavor, and delivery date—we’ll bake a centerpiece worth celebrating.
+          </p>
+          <a id="whatsapp-banner-btn" href="https://wa.me/2348161509128?text=Hello%20theBatter!%20I%20would%20like%20to%20order%20a%20cake." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-burnt-orange text-pure-white hover:bg-pure-white hover:text-deep-chocolate-brown transition-colors duration-state-change shadow-lg">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Order on WhatsApp</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer class="bg-deep-chocolate-brown text-warm-cream border-t border-chocolate-hover pt-14 pb-24 md:pb-12">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-chocolate-hover">
+        <div class="flex flex-col gap-4">
+          <a href="#home" class="inline-block w-fit bg-warm-cream px-3.5 py-2 rounded-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBw0gaVPzgsGIY8PO-GIFhHtWj0vYOtdullCtb0ZHOg0IT1QxXM0LLQnk-_bci98lUFZnelcvfF-7eyx65ahp6twqAkxbEKgTxxCiOnzXprQivs7Gz-1ikDx9dikFgRWO6nTD1ju96ft_dS1smWVrSxuDMMsRpDx1r5a3vPw3BuetxPy1xlbyMkM0jDTToeKJl8WlSdBtqH9KJ3OkGf2QGgAIbx32SyxcqGfH0EZFSwzSA-MoTjJDuq1HFV" alt="theBatter logo" class="h-9 w-auto object-contain" data-stitch-original-src="efa52312e5fddaab===../../uploads/thebatter-06-7af752.jpg">
+          </a>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-beige max-w-xs">
+            Artisanal celebration cakes, wedding tiers, and gourmet cupcakes baked fresh every morning in Ilorin.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-pure-white">Quick Links</h3>
+          <nav class="flex flex-col gap-2" aria-label="Footer links">
+            <a href="#home" class="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">Home</a>
+            <a href="#cakes" class="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">Cakes</a>
+            <a href="#why-us" class="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">Why Us</a>
+            <a href="#gallery" class="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">Gallery</a>
+            <a href="#reviews" class="font-body text-body-sm text-soft-beige hover:text-pure-white transition-colors">Reviews</a>
+          </nav>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-pure-white">Visit &amp; Hours</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-beige">
+            2 Agbonda Street, Irewolede Housing Estate, Ilorin, Kwara State
+          </p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-beige">
+            Mon – Sat: 8:00 AM – 7:00 PM<br>
+            Sun: 12:00 PM – 5:00 PM
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h3 data-design-text-token="title-md" class="font-body text-title-md text-pure-white">Connect With Us</h3>
+          <div class="flex items-center gap-3">
+            <!-- Instagram -->
+            <a href="#order-cta" aria-label="Instagram" class="w-10 h-10 rounded-full bg-chocolate-hover text-pure-white hover:bg-burnt-orange transition-colors flex items-center justify-center">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"></path>
+              </svg>
+            </a>
+            <!-- TikTok -->
+            <a href="#order-cta" aria-label="TikTok" class="w-10 h-10 rounded-full bg-chocolate-hover text-pure-white hover:bg-burnt-orange transition-colors flex items-center justify-center">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"></path>
+              </svg>
+            </a>
+            <!-- WhatsApp -->
+            <a href="https://wa.me/2348161509128?text=Hello%20theBatter!%20I%20would%20like%20to%20order%20a%20cake." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-chocolate-hover text-pure-white hover:bg-burnt-orange transition-colors flex items-center justify-center">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-beige">
+          © 2026 theBatter. All rights reserved.
+        </p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-soft-beige">
+          Crafted with warm butter &amp; love.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- STICKY MOBILE ORDER BUTTON -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-pure-white border-t border-warm-border px-page-margin py-3 flex items-center justify-between gap-3 shadow-lg">
+    <a href="#cakes" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors">
+      <span data-design-text-token="label-lg" class="font-body text-label-lg">Order Now</span>
+    </a>
+  </div>
+
+  <!-- FLOATING WHATSAPP BUTTON (BOTTOM RIGHT) -->
+  <a href="https://wa.me/2348161509128?text=Hello%20theBatter!%20I%20would%20like%20to%20order%20a%20cake." target="_blank" rel="noopener noreferrer" aria-label="Chat with theBatter on WhatsApp" class="fixed bottom-20 md:bottom-6 right-5 z-40 w-14 h-14 rounded-full bg-burnt-orange text-pure-white hover:bg-deep-chocolate-brown shadow-xl flex items-center justify-center transition-colors duration-state-change">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.81 13.47 3.81 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"></path>
+    </svg>
+  </a>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" class="fixed inset-0 z-50 bg-chocolate-deep/85 flex items-center justify-center p-4">
+    <div class="relative max-w-2xl w-full bg-pure-white rounded-xl overflow-hidden shadow-2xl">
+      <button id="lightbox-close" type="button" aria-label="Close gallery preview" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-pure-white text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white shadow-md flex items-center justify-center transition-colors cursor-pointer">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+      <img id="lightbox-img" src alt class="w-full max-h-[75vh] object-cover">
+      <div class="p-4 bg-pure-white">
+        <p id="lightbox-caption" data-design-text-token="title-md" class="font-body text-title-md text-deep-chocolate-brown"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER TOAST NOTIFICATION -->
+  <div id="order-toast" hidden role="status" aria-live="polite" class="fixed bottom-24 md:bottom-8 left-1/2 -translate-x-1/2 z-50 bg-deep-chocolate-brown text-pure-white px-6 py-3 rounded-full shadow-xl flex items-center gap-3">
+    <span class="material-symbols-outlined text-title-md text-soft-beige" aria-hidden="true">check_circle</span>
+    <span id="order-toast-text" data-design-text-token="label-lg" class="font-body text-label-lg">Added to order</span>
+  </div>
+
+  <!-- CART / ORDER SUMMARY MODAL -->
+  <div id="cart-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cart-modal-title" class="fixed inset-0 z-50 bg-chocolate-deep/80 flex items-center justify-center p-4">
+    <div class="relative w-full max-w-md bg-pure-white rounded-xl shadow-2xl border border-warm-border p-6 flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-4 border-b border-warm-border pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-title-lg text-burnt-orange" aria-hidden="true">shopping_bag</span>
+          <h2 id="cart-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-deep-chocolate-brown">Your Cake Order</h2>
+        </div>
+        <button id="cart-close-btn" type="button" aria-label="Close cart" class="w-9 h-9 rounded-full bg-soft-beige text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white flex items-center justify-center transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="cart-items-list" class="flex flex-col gap-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <div id="cart-footer" class="border-t border-warm-border pt-4 flex flex-col gap-4">
+        <div class="flex flex-col gap-3">
+          <p data-design-text-token="label-md" class="font-body text-label-md text-warm-muted">Contact &amp; Delivery Details (Optional)</p>
+          <div class="flex flex-col gap-1">
+            <label for="cart-customer-name" data-design-text-token="label-md" class="font-body text-label-md text-deep-chocolate-brown">Customer Name</label>
+            <input id="cart-customer-name" type="text" placeholder="e.g. Amina Bello" class="w-full px-3.5 py-2.5 rounded-sm bg-warm-cream border border-warm-outline font-body text-body-sm text-warm-ink placeholder:text-warm-muted focus:outline-none focus:border-burnt-orange">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="cart-phone" data-design-text-token="label-md" class="font-body text-label-md text-deep-chocolate-brown">Phone Number</label>
+              <input id="cart-phone" type="tel" placeholder="e.g. 0803 123 4567" class="w-full px-3.5 py-2.5 rounded-sm bg-warm-cream border border-warm-outline font-body text-body-sm text-warm-ink placeholder:text-warm-muted focus:outline-none focus:border-burnt-orange">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="cart-email" data-design-text-token="label-md" class="font-body text-label-md text-deep-chocolate-brown">Email</label>
+              <input id="cart-email" type="email" placeholder="e.g. amina@example.com" class="w-full px-3.5 py-2.5 rounded-sm bg-warm-cream border border-warm-outline font-body text-body-sm text-warm-ink placeholder:text-warm-muted focus:outline-none focus:border-burnt-orange">
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="cart-address" data-design-text-token="label-md" class="font-body text-label-md text-deep-chocolate-brown">Delivery Address</label>
+            <input id="cart-address" type="text" placeholder="e.g. 14 Admiralty Way, Tanke, Ilorin" class="w-full px-3.5 py-2.5 rounded-sm bg-warm-cream border border-warm-outline font-body text-body-sm text-warm-ink placeholder:text-warm-muted focus:outline-none focus:border-burnt-orange">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="cart-delivery-date" data-design-text-token="label-md" class="font-body text-label-md text-deep-chocolate-brown">Delivery Date</label>
+            <input id="cart-delivery-date" type="date" class="w-full px-3.5 py-2.5 rounded-sm bg-warm-cream border border-warm-outline font-body text-body-sm text-warm-ink focus:outline-none focus:border-burnt-orange">
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span data-design-text-token="title-md" class="font-body text-title-md text-warm-muted">Total</span>
+          <span id="cart-total-price" data-design-text-token="title-lg" class="font-body text-title-lg text-deep-chocolate-brown tabular-nums">₦0</span>
+        </div>
+        <a id="cart-whatsapp-btn" href="https://wa.me/2348161509128?text=Hello%20theBatter!%20I%20would%20like%20to%20order%20a%20cake." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-deep-chocolate-brown text-pure-white hover:bg-burnt-orange transition-colors duration-state-change shadow-md">
+          <span data-design-text-token="label-lg" class="font-body text-label-lg">Order on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    if (menuToggle && mobileDrawer) {
+      menuToggle.addEventListener('click', () => {
+        const isHidden = mobileDrawer.hasAttribute('hidden');
+        if (isHidden) {
+          mobileDrawer.removeAttribute('hidden');
+          menuToggle.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileDrawer.setAttribute('hidden', '');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer.setAttribute('hidden', '');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Cake Category Filter
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const cakeCards = document.querySelectorAll('.cake-card');
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-filter');
+        filterTabs.forEach((t) => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-deep-chocolate-brown', 'text-pure-white');
+          t.classList.add('bg-soft-beige', 'text-deep-chocolate-brown');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.remove('bg-soft-beige', 'text-deep-chocolate-brown');
+        tab.classList.add('bg-deep-chocolate-brown', 'text-pure-white');
+
+        cakeCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Add to Order + Cart Modal + Toast + WhatsApp link update
+    let orderItems = [];
+    const orderCountEl = document.getElementById('order-count');
+    const orderSummaryBtn = document.getElementById('order-summary-btn');
+    const orderToast = document.getElementById('order-toast');
+    const orderToastText = document.getElementById('order-toast-text');
+    const whatsappBannerBtn = document.getElementById('whatsapp-banner-btn');
+    const cartModal = document.getElementById('cart-modal');
+    const cartCloseBtn = document.getElementById('cart-close-btn');
+    const cartItemsList = document.getElementById('cart-items-list');
+    const cartTotalPrice = document.getElementById('cart-total-price');
+    const cartWhatsappBtn = document.getElementById('cart-whatsapp-btn');
+    const cartFooter = document.getElementById('cart-footer');
+    const cartCustomerName = document.getElementById('cart-customer-name');
+    const cartPhone = document.getElementById('cart-phone');
+    const cartEmail = document.getElementById('cart-email');
+    const cartAddress = document.getElementById('cart-address');
+    const cartDeliveryDate = document.getElementById('cart-delivery-date');
+    let toastTimer = null;
+
+    const escapeAttr = (str) =>
+      String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+    const updateWhatsAppLinks = () => {
+      const totalCost = orderItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const customerName = cartCustomerName ? cartCustomerName.value.trim() : '';
+      const phone = cartPhone ? cartPhone.value.trim() : '';
+      const email = cartEmail ? cartEmail.value.trim() : '';
+      const address = cartAddress ? cartAddress.value.trim() : '';
+      const deliveryDate = cartDeliveryDate ? cartDeliveryDate.value.trim() : '';
+      const details = [];
+      if (customerName) details.push(`Name: ${customerName}`);
+      if (phone) details.push(`Phone: ${phone}`);
+      if (email) details.push(`Email: ${email}`);
+      if (address) details.push(`Address: ${address}`);
+      if (deliveryDate) details.push(`Delivery Date: ${deliveryDate}`);
+
+      const summaryText = orderItems.length
+        ? 'Hello theBatter! I would like to order: ' +
+          orderItems
+            .map((i) => {
+              const insc = i.inscription && i.inscription.trim() ? ` [Inscription: ${i.inscription.trim()}]` : '';
+              return `${i.qty}x ${i.name} (₦${(i.price * i.qty).toLocaleString()})${insc}`;
+            })
+            .join(', ') +
+          `. Total: ₦${totalCost.toLocaleString()}` +
+          (details.length ? `. ${details.join(' | ')}` : '')
+        : 'Hello theBatter! I would like to order a cake.';
+      const waHref = `https://wa.me/2348161509128?text=${encodeURIComponent(summaryText)}`;
+
+      document.querySelectorAll('a[href^="https://wa.me/2348161509128"]').forEach((link) => {
+        link.href = waHref;
+      });
+      if (whatsappBannerBtn) whatsappBannerBtn.href = waHref;
+      if (cartWhatsappBtn) cartWhatsappBtn.href = waHref;
+    };
+
+    const syncOrderState = () => {
+      const totalCount = orderItems.reduce((sum, item) => sum + item.qty, 0);
+      const totalCost = orderItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+      if (orderCountEl) orderCountEl.textContent = String(totalCount);
+
+      updateWhatsAppLinks();
+      if (cartTotalPrice) cartTotalPrice.textContent = `₦${totalCost.toLocaleString()}`;
+
+      if (cartItemsList) {
+        cartItemsList.innerHTML = '';
+        if (orderItems.length === 0) {
+          if (cartFooter) cartFooter.classList.add('hidden');
+          const emptyEl = document.createElement('p');
+          emptyEl.className = 'font-body text-body-md text-warm-muted text-center py-6';
+          emptyEl.textContent = 'Your cake box is empty. Pick a cake from Best Sellers to get started.';
+          cartItemsList.appendChild(emptyEl);
+        } else {
+          if (cartFooter) cartFooter.classList.remove('hidden');
+          orderItems.forEach((item, idx) => {
+            const row = document.createElement('div');
+            row.className = 'flex flex-col gap-2.5 bg-soft-beige rounded-lg px-4 py-3';
+            row.innerHTML = `
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex flex-col">
+                  <span class="font-body text-title-md text-deep-chocolate-brown">${item.name}</span>
+                  <span class="font-body text-body-sm text-terracotta-dark tabular-nums">₦${(item.price * item.qty).toLocaleString()}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-cart-dec="${idx}" aria-label="Decrease quantity" class="w-8 h-8 rounded-full bg-pure-white text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white flex items-center justify-center transition-colors cursor-pointer">-</button>
+                  <span class="font-body text-label-lg text-deep-chocolate-brown tabular-nums w-5 text-center">${item.qty}</span>
+                  <button type="button" data-cart-inc="${idx}" aria-label="Increase quantity" class="w-8 h-8 rounded-full bg-pure-white text-deep-chocolate-brown hover:bg-burnt-orange hover:text-pure-white flex items-center justify-center transition-colors cursor-pointer">+</button>
+                </div>
+              </div>
+              <input
+                type="text"
+                data-cart-inscription="${idx}"
+                value="${escapeAttr(item.inscription)}"
+                aria-label="Cake inscription for ${escapeAttr(item.name)}"
+                placeholder="Cake inscription for ${escapeAttr(item.name)} (optional)"
+                class="w-full px-3 py-2 rounded-sm bg-pure-white border border-warm-outline font-body text-body-sm text-warm-ink placeholder:text-warm-muted focus:outline-none focus:border-burnt-orange"
+              >
+            `;
+            cartItemsList.appendChild(row);
+          });
+
+          cartItemsList.querySelectorAll('[data-cart-dec]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const i = Number(b.getAttribute('data-cart-dec'));
+              if (orderItems[i].qty > 1) {
+                orderItems[i].qty -= 1;
+              } else {
+                orderItems.splice(i, 1);
+              }
+              syncOrderState();
+            });
+          });
+          cartItemsList.querySelectorAll('[data-cart-inc]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const i = Number(b.getAttribute('data-cart-inc'));
+              orderItems[i].qty += 1;
+              syncOrderState();
+            });
+          });
+          cartItemsList.querySelectorAll('[data-cart-inscription]').forEach((inp) => {
+            inp.addEventListener('input', () => {
+              const i = Number(inp.getAttribute('data-cart-inscription'));
+              if (orderItems[i]) {
+                orderItems[i].inscription = inp.value;
+                updateWhatsAppLinks();
+              }
+            });
+          });
+        }
+      }
+      document.querySelectorAll('.add-to-order-btn').forEach((btn) => {
+        const cakeName = btn.getAttribute('data-cake-name');
+        const inCart = orderItems.some((i) => i.name === cakeName);
+        const labelSpan = btn.querySelector('[data-design-text-token="label-lg"]');
+        const iconSpan = btn.querySelector('.material-symbols-outlined');
+        if (inCart) {
+          if (labelSpan) labelSpan.textContent = 'Added to Order';
+          if (iconSpan) iconSpan.textContent = 'check';
+          btn.classList.remove('bg-deep-chocolate-brown');
+          btn.classList.add('bg-burnt-orange');
+        } else {
+          if (labelSpan) labelSpan.textContent = 'Add to Order';
+          if (iconSpan) iconSpan.textContent = 'shopping_bag';
+          btn.classList.remove('bg-burnt-orange');
+          btn.classList.add('bg-deep-chocolate-brown');
+        }
+      });
+    };
+
+    document.querySelectorAll('.add-to-order-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const name = btn.getAttribute('data-cake-name');
+        const price = Number(btn.getAttribute('data-cake-price'));
+        const existing = orderItems.find((i) => i.name === name);
+        if (!existing) {
+          orderItems.push({ name, price, qty: 1, inscription: '' });
+          syncOrderState();
+        }
+
+        if (orderToast && orderToastText) {
+          orderToastText.textContent = existing
+            ? `${name} is already in your order`
+            : `${name} added to your order`;
+          orderToast.removeAttribute('hidden');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            orderToast.setAttribute('hidden', '');
+          }, 2600);
+        }
+      });
+    });
+
+    if (orderSummaryBtn && cartModal) {
+      orderSummaryBtn.addEventListener('click', () => {
+        syncOrderState();
+        cartModal.removeAttribute('hidden');
+      });
+    }
+    const closeCartModal = () => {
+      if (cartModal) cartModal.setAttribute('hidden', '');
+    };
+    if (cartCloseBtn) cartCloseBtn.addEventListener('click', closeCartModal);
+    if (cartModal) {
+      cartModal.addEventListener('click', (e) => {
+        if (e.target === cartModal) closeCartModal();
+      });
+    }
+    [cartCustomerName, cartPhone, cartEmail, cartAddress, cartDeliveryDate].forEach((field) => {
+      if (field) {
+        field.addEventListener('input', updateWhatsAppLinks);
+        field.addEventListener('change', updateWhatsAppLinks);
+      }
+    });
+
+    const resetOrderAfterCheckout = () => {
+      if (orderItems.length === 0) return;
+      setTimeout(() => {
+        orderItems = [];
+        [cartCustomerName, cartPhone, cartEmail, cartAddress, cartDeliveryDate].forEach((field) => {
+          if (field) field.value = '';
+        });
+        syncOrderState();
+        closeCartModal();
+        if (orderToast && orderToastText) {
+          orderToastText.textContent = 'Order forwarded to WhatsApp! Your cake box is now empty.';
+          orderToast.removeAttribute('hidden');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            orderToast.setAttribute('hidden', '');
+          }, 3000);
+        }
+      }, 150);
+    };
+
+    document.querySelectorAll('a[href^="https://wa.me/2348161509128"]').forEach((link) => {
+      link.addEventListener('click', resetOrderAfterCheckout);
+    });
+
+    // Gallery Lightbox
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-lightbox-src');
+        const caption = item.getAttribute('data-lightbox-caption');
+        if (lightbox && lightboxImg && lightboxCaption) {
+          lightboxImg.src = src;
+          lightboxImg.alt = caption;
+          lightboxCaption.textContent = caption;
+          lightbox.removeAttribute('hidden');
+        }
+      });
+    });
+
+    const closeLightbox = () => {
+      if (lightbox) lightbox.setAttribute('hidden', '');
+    };
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Auto-sliding Testimonial Carousel
+    const track = document.getElementById('testimonial-track');
+    const dots = document.querySelectorAll('.review-dot');
+    const prevBtn = document.getElementById('prev-review');
+    const nextBtn = document.getElementById('next-review');
+    let currentSlide = 0;
+    const totalSlides = 3;
+
+    const goToSlide = (index) => {
+      currentSlide = (index + totalSlides) % totalSlides;
+      if (track) {
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      }
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.remove('bg-warm-outline');
+          dot.classList.add('bg-deep-chocolate-brown');
+        } else {
+          dot.classList.remove('bg-deep-chocolate-brown');
+          dot.classList.add('bg-warm-outline');
+        }
+      });
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goToSlide(Number(dot.getAttribute('data-slide')));
+      });
+    });
+    setInterval(() => goToSlide(currentSlide + 1), 5000);
+
+    // Fade-in on Scroll
+    const revealEls = document.querySelectorAll('.reveal-section');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+  </script>
+
+
+</body></html>
